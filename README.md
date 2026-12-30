@@ -1,0 +1,163 @@
+# LIXAN.CC — AI company office
+
+**An AI company you can open and watch.**
+
+LIXAN.CC is a small web app that shows an AI-run digital company.
+Every department has its own room and its own AI agent.
+You can watch the agents work, give them tasks, and read their reports.
+
+- **Public landing page (GitHub Pages):** https://sitholeanathifortune-cell.github.io/LIXAN.CC/
+- **Repository:** https://github.com/sitholeanathifortune-cell/LIXAN.CC
+
+Founder: Anathi Sithole (SAV), HIVE.IX family.
+Music desk supports SAV as a producer and DJ (BandLab: SAVAGEAGENT45).
+
+The GitHub Pages site is only a preview page. The live office app (with the worker loop, the API and saved state) runs on your own PC, because GitHub Pages cannot run a Node.js server.
+
+## Run it on your PC
+
+Needs Node.js 18 or newer. There are no packages to install (`npm install` is safe to run; it installs nothing extra).
+
+**Option A: run from this repo folder**
+
+```bash
+cd lixan
+npm install
+npm start
+```
+
+Then open **http://localhost:3311** in your browser.
+
+**Option B: clone the repo first**
+
+```bash
+cd C:\Users\sitho
+git clone https://github.com/sitholeanathifortune-cell/LIXAN.CC.git
+cd LIXAN.CC
+npm install
+npm start
+```
+
+Then open **http://localhost:3311** in your browser.
+In Option B the folder on SAV is `C:\Users\sitho\LIXAN.CC` (the repo root is the app, with no extra `lixan/` folder inside it).
+
+Stop the server with `Ctrl + C`.
+State is saved in `data/state.json` inside the app folder, so it survives a restart.
+To start clean, stop the server and delete that `data/state.json` file.
+
+Useful settings (optional, in `.env`):
+- `PORT` — default `3311`
+- `HOST` — default `127.0.0.1` (this PC only)
+- `LIXAN_STEP_MS` — speed of one work step in milliseconds. Default `5000` (5 seconds).
+  A full task takes about 20 seconds: planned, doing, review, done.
+
+## What you can do
+
+- **Reception** — see every agent, the status light, the current task and the live activity feed.
+- **Office** — one room per department, one desk per agent. Working desks glow.
+- **Tasks** — give a task to a department or agent, or give a big goal to the CEO (Nova).
+  Nova splits the goal into one task for each department.
+  The board shows tasks in queue, planned, doing, in review and done.
+  Click any task to read the work result, or to run it again.
+- **Company** — company name, logo mark, mission, departments and agents.
+- **Reports** — what each agent did today, what it is working on now, and today's company log.
+- Click any agent to open a panel with details, current task, queue and recent activity.
+
+The server runs a worker loop every second.
+Each agent does one task at a time.
+A task moves through four steps with times: **planned → doing → review → done**.
+
+Departments and agents:
+
+| Department | Agent | Role |
+|---|---|---|
+| Management / CEO | Nova | Chief Executive (CEO) |
+| Sales | Kai | Sales Lead |
+| Marketing and Ads | Zuri | Growth and Ads Lead |
+| Design | Lerato | Brand Designer |
+| Development / Web | Neo | Web Developer |
+| Content and Video | Tumi | Content Producer |
+| Music | Echo | Music Producer (SAV) |
+| Support / Customer Care | Ayanda | Customer Care Lead |
+| Finance | Thabo | Finance Lead |
+
+## How to add an AI key
+
+The agents work with OpenAI or Google Gemini. Pick one key.
+
+1. Copy `.env.example` to `.env` in the app folder.
+2. Put your key in `.env`:
+
+```env
+OPENAI_API_KEY=your_key_here
+# or
+GEMINI_API_KEY=your_key_here
+```
+
+3. Optional: set `OPENAI_MODEL`, `GEMINI_MODEL` or `AI_PROVIDER` (`openai`, `gemini`, `auto`, `demo`).
+4. Save `.env` and restart the server with `npm start`.
+
+Never paste your key in chat and never commit `.env`. `.env` is in `.gitignore`, so it stays on your PC. `data/state.json` is also ignored and stays off GitHub.
+
+The badge in the top right of the app shows which mode is active:
+- Yellow: **DEMO MODE — scripted AI replies**
+- Green: **Live AI (OpenAI …)** or **Live AI (Google Gemini …)**
+
+If a live AI call fails, the agent uses a demo reply and the app logs it. The office keeps running.
+
+## What works in DEMO mode (no key)
+
+Everything runs and can be watched without paying anything:
+
+- All 9 agents, rooms, desks, status lights, progress bars and animations.
+- The worker loop and the four task steps with times.
+- Six starter tasks on first start, so the office is busy right away.
+- Creating tasks from the form, for a department or a specific agent.
+- CEO goal breakdown into 9 department tasks (scripted plan).
+- Task result text (scripted smart reply per department, marked "DEMO REPLY").
+- Agent panel, task details, daily Reports page, live activity feed.
+- Saving state to `data/state.json` and restoring it after a restart.
+
+In DEMO mode the replies are fixed scripts. They do not think and they do not touch outside tools.
+The CEO plan is also a script.
+
+## What the agents cannot do yet
+
+Agents only write text results inside the app.
+They do not send email, post to social media, publish ads, change websites, upload music, or move money.
+For real work outside the screen, the agents need:
+- an AI key (OpenAI or Gemini), and
+- a connection to the real tool, for example Gmail, GitHub, Meta Ads, Google Calendar or BandLab.
+
+## Files
+
+```
+.
+├── server.js         Node.js server: static files, API, worker loop, AI provider
+├── package.json      npm start script (no dependencies)
+├── .env.example      template for keys and settings
+├── .gitignore        keeps .env and data out of git
+├── README.md         this file
+├── docs/
+│   └── index.html    public landing page for GitHub Pages
+├── public/
+│   ├── index.html    dashboard page
+│   ├── styles.css    dark neon theme (cyan, magenta, yellow on navy)
+│   ├── app.js        dashboard logic (plain JS, no build step)
+│   └── favicon.svg   neon hex logo mark
+└── data/             created at runtime: state.json (not on GitHub)
+```
+
+## API (for your own tools)
+
+- `GET /api/state` — full company state (agents, tasks, events, AI mode)
+- `GET /api/health` — server and AI mode check
+- `POST /api/tasks` — body: `{ "title": "...", "description": "...", "department": "sales", "agentId": "sales" }`
+  (`agentId` is optional; department is one of: management, sales, marketing, design, development, content, music, support, finance)
+- `POST /api/ceo/plan` — body: `{ "goal": "..." }`
+- `POST /api/tasks/:id/requeue` — send a finished task back to the queue
+
+## Safety
+
+This app lives in its own folder and does not touch HIVE.IX files, OBS or any live stream.
+It only listens on `127.0.0.1` by default, so other devices cannot reach it.
