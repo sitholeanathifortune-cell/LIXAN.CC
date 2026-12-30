@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LIXAN.CC — AI company office</title>
+  <meta name="description" content="LIXAN.CC: an AI company you can open and watch. One room per department, one AI agent per desk.">
+  <meta name="theme-color" content="#060a1a">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#lobby" data-view-link="lobby" aria-label="LIXAN.CC home">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#00e5ff"/><stop offset=".5" stop-color="#ff2bd6"/><stop offset="1" stop-color="#ffe600"/>
+          </linearGradient>
+        </defs>
+        <polygon points="32,5 55,18.5 55,45.5 32,59 9,45.5 9,18.5" fill="rgba(0,229,255,.07)" stroke="url(#lg1)" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="32,13 48,22.3 48,41.7 32,51 16,41.7 16,22.3" fill="none" stroke="rgba(0,229,255,.28)" stroke-width="1"/>
+        <path d="M25 20 v23 h16" fill="none" stroke="#e9f2ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="47" cy="21" r="3" fill="#ffe600"/>
+      </svg>
+      <span class="brand-text">
+        <b>LIXAN<span>.CC</span></b>
+        <small>AI company office</small>
+      </span>
+    </a>
+
+    <nav class="tabs" aria-label="Main views">
+      <button type="button" class="tab active" data-view="lobby">Reception</button>
+      <button type="button" class="tab" data-view="office">Office</button>
+      <button type="button" class="tab" data-view="tasks">Tasks</button>
+      <button type="button" class="tab" data-view="company">Company</button>
+      <button type="button" class="tab" data-view="reports">Reports</button>
+    </nav>
+
+    <div id="modeBadge" class="mode-badge demo" title="AI engine status">Loading…</div>
+  </header>
+
+  <main>
+    <!-- RECEPTION / LOBBY -->
+    <section id="view-lobby" class="view active">
+      <div class="hero">
+        <div>
+          <h1>Reception</h1>
+          <p class="sub">All agents at a glance. Click any agent to see details and recent activity.</p>
+        </div>
+      </div>
+      <div id="lobbyStats" class="stats"></div>
+      <div class="lobby-grid">
+        <div>
+          <h2 class="sec-title">Agents on duty</h2>
+          <div id="lobbyAgents" class="agent-grid"></div>
+        </div>
+        <div class="panel feed-panel">
+          <h2 class="sec-title">Live activity</h2>
+          <ul id="lobbyFeed" class="feed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFICE -->
+    <section id="view-office" class="view">
+      <div class="hero">
+        <div>
+          <h1>Office</h1>
+          <p class="sub">One room per department. Each desk shows the agent, the status light and the task in progress. Working desks glow.</p>
+        </div>
+        <div class="legend">
+          <span><i class="dot working"></i> Working</span>
+          <span><i class="dot waiting"></i> Waiting</span>
+          <span><i class="dot idle"></i> Idle</span>
+          <span><i class="dot done"></i> Done</span>
+        </div>
+      </div>
+      <div id="officeRooms" class="rooms"></div>
+    </section>
+
+    <!-- TASKS -->
+    <section id="view-tasks" class="view">
+      <div class="hero">
+        <div>
+          <h1>Tasks</h1>
+          <p class="sub">Give work to an agent, or give a big goal to the CEO. Watch tasks move from queue to done.</p>
+        </div>
+      </div>
+
+      <div class="forms">
+        <form id="taskForm" class="panel form-card" autocomplete="off">
+          <h2 class="sec-title">Give a task to an agent</h2>
+          <label class="field">Task title
+            <input id="taskTitle" name="title" maxlength="120" required placeholder="Example: Write a welcome email for new clients">
+          </label>
+          <label class="field">Details (optional)
+            <textarea id="taskDesc" name="description" rows="3" maxlength="1200" placeholder="Add notes, links or what the result should look like."></textarea>
+          </label>
+          <div class="form-row">
+            <label class="field">Department
+              <select id="taskDept" name="department"></select>
+            </label>
+            <label class="field">Agent
+              <select id="taskAgent" name="agentId"></select>
+            </label>
+          </div>
+          <button type="submit" class="btn primary">Assign task</button>
+          <p class="hint">Each agent does one task at a time. A new task waits in the queue until the agent is free.</p>
+        </form>
+
+        <form id="goalForm" class="panel form-card magenta-edge" autocomplete="off">
+          <h2 class="sec-title">Give a big goal to the CEO</h2>
+          <label class="field">Goal
+            <input id="goalInput" name="goal" maxlength="300" required placeholder="Example: Launch SAV's new beat pack and get 20 buyers">
+          </label>
+          <button type="submit" class="btn magenta">Let CEO break it down</button>
+          <p class="hint">Nova (CEO) splits the goal into one task for each department and puts them all in the queue.</p>
+        </form>
+      </div>
+
+      <h2 class="sec-title">Task board</h2>
+      <div id="board" class="board"></div>
+    </section>
+
+    <!-- COMPANY -->
+    <section id="view-company" class="view">
+      <div class="panel company-hero">
+        <svg class="logo big" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#00e5ff"/><stop offset=".5" stop-color="#ff2bd6"/><stop offset="1" stop-color="#ffe600"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,5 55,18.5 55,45.5 32,59 9,45.5 9,18.5" fill="rgba(0,229,255,.07)" stroke="url(#lg2)" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="32,13 48,22.3 48,41.7 32,51 16,41.7 16,22.3" fill="none" stroke="rgba(255,43,214,.35)" stroke-width="1"/>
+          <path d="M25 20 v23 h16" fill="none" stroke="#e9f2ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="47" cy="21" r="3" fill="#ffe600"/>
+        </svg>
+        <div>
+          <h1 class="company-name">LIXAN<span>.CC</span></h1>
+          <p class="tagline">An AI company you can open and watch.</p>
+          <p class="mission">LIXAN.CC is an AI-run digital company founded by Anathi Sithole (SAV), music producer and DJ (BandLab: SAVAGEAGENT45). Every department has its own AI agent. The agents plan, do and review tasks so the whole business runs in the open.</p>
+          <div class="meta-row">
+            <span class="chip">Founder: Anathi Sithole (SAV)</span>
+            <span class="chip">HIVE.IX family</span>
+            <span class="chip">Made in South Africa</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="companyStats" class="stats"></div>
+
+      <h2 class="sec-title">Departments and agents</h2>
+      <div id="companyDepts" class="dept-grid"></div>
+
+      <h2 class="sec-title">How work moves</h2>
+      <div class="flow">
+        <div class="flow-step"><b>1. Queue</b><span>A task comes in from SAV or from the CEO agent.</span></div>
+        <div class="flow-step"><b>2. Planned</b><span>The agent reads the task and makes a short plan.</span></div>
+        <div class="flow-step"><b>3. Doing</b><span>The agent writes the work result. In demo mode the reply is scripted.</span></div>
+        <div class="flow-step"><b>4. Review</b><span>The result is checked before it is marked as finished.</span></div>
+        <div class="flow-step"><b>5. Done</b><span>The result is saved in the task and in the Reports page.</span></div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="view-reports" class="view">
+      <div class="hero">
+        <div>
+          <h1>Reports</h1>
+          <p class="sub" id="reportsDate">Today at LIXAN.CC</p>
+        </div>
+      </div>
+      <div id="reportsStats" class="stats"></div>
+      <h2 class="sec-title">What each agent did today</h2>
+      <div id="reportsAgents" class="report-grid"></div>
+      <h2 class="sec-title">Today's company log</h2>
+      <ul id="reportsLog" class="feed panel"></ul>
+    </section>
+  </main>
+
+  <!-- AGENT DRAWER -->
+  <div id="drawerBackdrop" class="backdrop"></div>
+  <aside id="drawer" class="drawer" aria-label="Agent details" aria-hidden="true">
+    <div id="drawerBody"></div>
+  </aside>
+
+  <!-- TASK MODAL -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div id="modalBody" class="modal-card"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
