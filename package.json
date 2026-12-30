@@ -1,0 +1,13 @@
+{
+  "name": "lixan-cc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LIXAN.CC — an AI company you can open and watch. Small Node.js server with a neon office dashboard and AI agents for every department.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
