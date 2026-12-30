@@ -14,6 +14,8 @@ Music desk supports SAV as a producer and DJ (BandLab: SAVAGEAGENT45).
 
 The GitHub Pages site is only a preview page. The live office app (with the worker loop, the API and saved state) runs on your own PC, because GitHub Pages cannot run a Node.js server.
 
+> If the landing page link shows "Site not found", GitHub has not finished the first build yet. Open the repo, go to the **Actions** tab, and check the run named **Deploy LIXAN.CC landing page to Pages**. If it is queued, wait. If it failed, open it and press **Re-run jobs**. You can also open `docs/index.html` directly in your browser.
+
 ## Run it on your PC
 
 Needs Node.js 18 or newer. There are no packages to install (`npm install` is safe to run; it installs nothing extra).
@@ -138,8 +140,12 @@ For real work outside the screen, the agents need:
 ├── .env.example      template for keys and settings
 ├── .gitignore        keeps .env and data out of git
 ├── README.md         this file
+├── .github/
+│   └── workflows/
+│       └── pages.yml GitHub Actions workflow that deploys docs/ to GitHub Pages
 ├── docs/
-│   └── index.html    public landing page for GitHub Pages
+│   ├── index.html    public landing page for GitHub Pages
+│   └── .nojekyll     tells Pages to serve the files as they are
 ├── public/
 │   ├── index.html    dashboard page
 │   ├── styles.css    dark neon theme (cyan, magenta, yellow on navy)
