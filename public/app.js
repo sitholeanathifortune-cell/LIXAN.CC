@@ -183,12 +183,37 @@ function renderLobby(d) {
 
 /* ------------------------------------------------------------------- office */
 
+function bubbleHtml(state) {
+  if (state === 'working') return '<span class="tdot"><i></i><i></i><i></i></span>';
+  if (state === 'waiting') return '<span>reading…</span>';
+  if (state === 'done') return '<span>✓ done</span>';
+  return '<span>z z</span>';
+}
+
+function screenHtml(state) {
+  if (state === 'working') return '<i class="ln"></i><i class="ln"></i><i class="ln"></i>';
+  if (state === 'waiting') return '<span class="txt">…</span>';
+  if (state === 'done') return '<span class="txt">✓</span>';
+  return '<span class="txt">z z</span>';
+}
+
 function deskHtml(a) {
   const t = a.currentTask;
-  const statusDot = t ? (t.status === 'review' ? 'waiting' : 'working') : (a.status === 'done' ? 'done' : 'idle');
+  const state = t ? (t.status === 'review' ? 'waiting' : 'working') : (a.status === 'done' ? 'done' : 'idle');
+  const statusDot = state === 'working' ? 'working' : state;
   return (
-    '<button type="button" class="desk ' + (isBusy(a) ? 'busy' : '') + '" data-agent="' + esc(a.id) + '">' +
-      '<div class="desk-top">' + avatarHtml(a) +
+    '<button type="button" class="desk scene-desk d-' + esc(a.color) + ' ' + (isBusy(a) ? 'busy' : '') + '" data-agent="' + esc(a.id) + '">' +
+      '<div class="scene" aria-hidden="true">' +
+        '<div class="worker ' + state + '">' +
+          '<div class="bubble ' + state + '">' + bubbleHtml(state) + '</div>' +
+          '<div class="head">' + esc(a.initials) + '</div>' +
+          '<div class="torso"></div>' +
+        '</div>' +
+        '<div class="mug"><i></i><i></i></div>' +
+        '<div class="desk-m"></div>' +
+        '<div class="monitor ' + state + '"><div class="screen">' + screenHtml(state) + '</div><div class="stand"></div></div>' +
+      '</div>' +
+      '<div class="desk-top">' +
         '<div class="who"><b>' + esc(a.name) + '</b><span>' + esc(a.role) + '</span></div>' +
         '<i class="dot ' + statusDot + '" title="' + esc(agentStatusLabel(a)) + '"></i>' +
       '</div>' +
@@ -206,13 +231,12 @@ function renderOffice(d) {
     const agents = d.agents.filter((a) => a.department === dep.id);
     const busy = agents.filter(isBusy).length;
     return (
-      '<div class="room room-' + esc(dep.id) + '">' +
+      '<div class="room floor-room room-' + esc(dep.id) + '">' +
         '<div class="room-head">' +
           '<span class="room-icon">' + esc(dep.icon) + '</span>' +
           '<div><b>' + esc(dep.name) + '</b><small>' + esc(dep.tagline) + '</small></div>' +
           '<span class="room-count">' + busy + ' / ' + agents.length + ' working</span>' +
         '</div>' +
-        '<div class="room-tag"></div>' +
         agents.map(deskHtml).join('') +
       '</div>'
     );
@@ -440,7 +464,7 @@ function renderModal() {
     (t.status !== 'queued' ? '<div style="margin-bottom:14px">' + barHtml(t) + '</div>' : '') +
     resultHtml(t) +
     '<div class="modal-actions">' +
-      (a ? '<button type="button" class="btn ghost small" data-agent="' + esc(a.id) + '">Open ' + esc(a.name) + '\\'s desk</button>' : '') +
+      (a ? '<button type="button" class="btn ghost small" data-agent="' + esc(a.id) + '">Open ' + esc(a.name) + '\'s desk</button>' : '') +
       (!active ? '<button type="button" class="btn ghost small" data-requeue="' + esc(t.id) + '">Run this task again</button>' : '') +
     '</div>';
 }
@@ -539,6 +563,25 @@ async function onGoalSubmit(e) {
   }
 }
 
+async function onPaReport() {
+  const btn = $('#paBtn');
+  const out = $('#paReport');
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = 'Charlotte is checking…';
+  try {
+    const res = await postJson('/api/pa/report', {});
+    out.textContent = res.report;
+    toast('Charlotte sent a report to SAV.');
+    await fetchState();
+  } catch (err) {
+    toast(err.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+}
+
 async function onRequeue(id) {
   try {
     await postJson('/api/tasks/' + encodeURIComponent(id) + '/requeue');
@@ -605,6 +648,8 @@ function bindEvents() {
 
   $('#taskForm').addEventListener('submit', onTaskSubmit);
   $('#goalForm').addEventListener('submit', onGoalSubmit);
+  const paBtn = $('#paBtn');
+  if (paBtn) paBtn.addEventListener('click', onPaReport);
 }
 
 /* --------------------------------------------------------------------- boot */
