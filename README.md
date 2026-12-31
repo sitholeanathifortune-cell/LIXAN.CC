@@ -58,30 +58,40 @@ Useful settings (optional, in `.env`):
 - **Reception** — see every agent, the status light, the current task and the live activity feed.
 - **Office** — one room per department, one desk per agent. Working desks glow.
 - **Tasks** — give a task to a department or agent, or give a big goal to the CEO (Victoria).
-  Victoria splits the goal into one task for each department and puts them all in the queue.
+  Victoria splits the goal into one task for each department.
   The board shows tasks in queue, planned, doing, in review and done.
   Click any task to read the work result, or to run it again.
 - **Company** — company name, logo mark, mission, departments and agents.
-- **Reports** — what each agent did today, what it is working on now, and today's company log.
+- **Reports** — what each agent did today, what it is working on now, today's company log, and a **PA report to SAV** from Charlotte (PA) with one button click.
 - Click any agent to open a panel with details, current task, queue and recent activity.
 
 The server runs a worker loop every second.
 Each agent does one task at a time.
 A task moves through four steps with times: **planned → doing → review → done**.
 
-Departments and agents:
+Departments and agents (19 departments, 32 agents):
 
-| Department | Agent | Role |
-|---|---|---|
-| Management / CEO | Victoria | Chief Executive (CEO) |
-| Sales | Oliver | Sales Lead |
-| Marketing and Ads | Harriet | Growth and Ads Lead |
-| Design | Beatrice | Brand Designer |
-| Development / Web | Archie | Web Developer |
-| Content and Video | Poppy | Content Producer |
-| Music | Freddie | Music Producer (SAV) |
-| Support / Customer Care | Grace | Customer Care Lead |
-| Finance | Edward | Finance Lead |
+| Department | Agents |
+|---|---|
+| Management / CEO | Victoria (CEO), Eleanor (Operations Manager) |
+| Office / PA | Charlotte (Personal Assistant to SAV) |
+| Sales | Oliver (Sales Lead), Arthur (Outreach Agent), Ruth (Account Manager) |
+| Marketing and Ads | Harriet (Growth and Ads Lead), Miles (SEO Specialist) |
+| Design | Beatrice (Brand Designer), Julian (Illustrator) |
+| Development / Web | Archie (Web Developer), Colin (App Developer), Doris (QA Tester) |
+| Content and Video | Poppy (Content Producer), Ernest (Script Writer), Hilda (Video Editor) |
+| Music | Freddie (Music Producer), Rita (Sound Engineer), Oscar (Playlist Curator) |
+| Support / Customer Care | Grace (Customer Care Lead), Nora (Support Agent) |
+| Finance | Edward (Finance Lead), Martin (Bookkeeper) |
+| Research | Henry (Market Researcher) |
+| Legal | Margaret (Legal Advisor) |
+| People / HR | Winston (People and HR Lead) |
+| Partnerships | Florence (Partnerships Lead) |
+| Events and Bookings | George (Events and Bookings Lead) |
+| Social Media | Mabel (Social Media Manager) |
+| Data and Analytics | Rupert (Data Analyst) |
+| Training | Stanley (Trainer) |
+| Security | Agnes (Security Lead) |
 
 ## How to add an AI key
 
@@ -111,11 +121,11 @@ If a live AI call fails, the agent uses a demo reply and the app logs it. The of
 
 Everything runs and can be watched without paying anything:
 
-- All 9 agents, rooms, desks, status lights, progress bars and animations.
+- All 32 agents, rooms, desks, status lights, progress bars and animations.
 - The worker loop and the four task steps with times.
 - Six starter tasks on first start, so the office is busy right away.
 - Creating tasks from the form, for a department or a specific agent.
-- CEO goal breakdown into 9 department tasks (scripted plan).
+- CEO goal breakdown into 19 department tasks (scripted plan).
 - Task result text (scripted smart reply per department, marked "DEMO REPLY").
 - Agent panel, task details, daily Reports page, live activity feed.
 - Saving state to `data/state.json` and restoring it after a restart.
@@ -159,8 +169,9 @@ For real work outside the screen, the agents need:
 - `GET /api/state` — full company state (agents, tasks, events, AI mode)
 - `GET /api/health` — server and AI mode check
 - `POST /api/tasks` — body: `{ "title": "...", "description": "...", "department": "sales", "agentId": "sales" }`
-  (`agentId` is optional; department is one of: management, sales, marketing, design, development, content, music, support, finance)
+  (`agentId` is optional; department is one of the 19 departments, for example management, office, sales, marketing, design, development, content, music, support, finance, research, legal, people, partners, events, social, data, training, security)
 - `POST /api/ceo/plan` — body: `{ "goal": "..." }`
+- `POST /api/pa/report` — Charlotte (PA) writes a report to SAV about the whole company
 - `POST /api/tasks/:id/requeue` — send a finished task back to the queue
 
 ## Safety
