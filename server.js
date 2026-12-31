@@ -48,6 +48,7 @@ const AI_TIMEOUT_MS = 45000;
 
 const DEPARTMENTS = [
   { id: 'management', name: 'Management / CEO', short: 'Management', icon: '♛', tagline: 'Sets the plan and keeps every team on track.' },
+  { id: 'office', name: 'Office / PA', short: 'Office', icon: '✉', tagline: 'Charlotte checks every team and reports back to SAV.' },
   { id: 'sales', name: 'Sales', icon: '◎', tagline: 'Finds leads, follows up and closes deals.' },
   { id: 'marketing', name: 'Marketing and Ads', short: 'Marketing', icon: '▲', tagline: 'Runs campaigns, ads and growth ideas.' },
   { id: 'design', name: 'Design', icon: '✦', tagline: 'Makes logos, posters and brand visuals.' },
@@ -56,18 +57,50 @@ const DEPARTMENTS = [
   { id: 'music', name: 'Music', icon: '♪', tagline: 'Supports SAV as a producer and DJ (BandLab: SAVAGEAGENT45).' },
   { id: 'support', name: 'Support / Customer Care', short: 'Support', icon: '☎', tagline: 'Answers customers and solves problems.' },
   { id: 'finance', name: 'Finance', icon: '▦', tagline: 'Tracks money, costs and simple budgets.' },
+  { id: 'research', name: 'Research', icon: '◈', tagline: 'Studies the market, trends and what people want.' },
+  { id: 'legal', name: 'Legal', icon: '§', tagline: 'Checks contracts, rights and simple rules.' },
+  { id: 'people', name: 'People / HR', short: 'People', icon: '◉', tagline: 'Helps the team and finds the right people for each job.' },
+  { id: 'partners', name: 'Partnerships', icon: '⇄', tagline: 'Finds partners and keeps good business friends.' },
+  { id: 'events', name: 'Events and Bookings', short: 'Events', icon: '★', tagline: 'Books DJ sets, shows and events for SAV.' },
+  { id: 'social', name: 'Social Media', short: 'Social', icon: '◐', tagline: 'Posts, answers comments and grows the pages.' },
+  { id: 'data', name: 'Data and Analytics', short: 'Data', icon: '▤', tagline: 'Reads the numbers and shows what works.' },
+  { id: 'training', name: 'Training', icon: '✎', tagline: 'Writes short guides so SAV and the team learn faster.' },
+  { id: 'security', name: 'Security', icon: '⛨', tagline: 'Keeps accounts, keys and data safe.' },
 ];
 
 const AGENT_DEFS = [
   { id: 'ceo', name: 'Victoria', role: 'Chief Executive (CEO)', department: 'management', color: 'cyan', initials: 'VI' },
+  { id: 'ops', name: 'Eleanor', role: 'Operations Manager', department: 'management', color: 'magenta', initials: 'EL' },
+  { id: 'pa', name: 'Charlotte', role: 'Personal Assistant to SAV (PA)', department: 'office', color: 'cyan', initials: 'CH' },
   { id: 'sales', name: 'Oliver', role: 'Sales Lead', department: 'sales', color: 'magenta', initials: 'OL' },
+  { id: 'outreach', name: 'Arthur', role: 'Outreach Agent', department: 'sales', color: 'cyan', initials: 'AU' },
+  { id: 'accounts', name: 'Ruth', role: 'Account Manager', department: 'sales', color: 'yellow', initials: 'RU' },
   { id: 'marketing', name: 'Harriet', role: 'Growth and Ads Lead', department: 'marketing', color: 'yellow', initials: 'HA' },
+  { id: 'seo', name: 'Miles', role: 'SEO Specialist', department: 'marketing', color: 'cyan', initials: 'MI' },
   { id: 'design', name: 'Beatrice', role: 'Brand Designer', department: 'design', color: 'cyan', initials: 'BE' },
+  { id: 'illustrator', name: 'Julian', role: 'Illustrator', department: 'design', color: 'magenta', initials: 'JU' },
   { id: 'dev', name: 'Archie', role: 'Web Developer', department: 'development', color: 'magenta', initials: 'AR' },
+  { id: 'appdev', name: 'Colin', role: 'App Developer', department: 'development', color: 'cyan', initials: 'CO' },
+  { id: 'qa', name: 'Doris', role: 'QA Tester', department: 'development', color: 'yellow', initials: 'DO' },
   { id: 'content', name: 'Poppy', role: 'Content Producer', department: 'content', color: 'yellow', initials: 'PO' },
+  { id: 'writer', name: 'Ernest', role: 'Script Writer', department: 'content', color: 'cyan', initials: 'ER' },
+  { id: 'editor', name: 'Hilda', role: 'Video Editor', department: 'content', color: 'magenta', initials: 'HI' },
   { id: 'music', name: 'Freddie', role: 'Music Producer (SAV)', department: 'music', color: 'cyan', initials: 'FR' },
+  { id: 'sound', name: 'Rita', role: 'Sound Engineer', department: 'music', color: 'magenta', initials: 'RI' },
+  { id: 'playlist', name: 'Oscar', role: 'Playlist Curator', department: 'music', color: 'yellow', initials: 'OS' },
   { id: 'support', name: 'Grace', role: 'Customer Care Lead', department: 'support', color: 'magenta', initials: 'GR' },
+  { id: 'helpdesk', name: 'Nora', role: 'Support Agent', department: 'support', color: 'cyan', initials: 'NO' },
   { id: 'finance', name: 'Edward', role: 'Finance Lead', department: 'finance', color: 'yellow', initials: 'ED' },
+  { id: 'bookkeeper', name: 'Martin', role: 'Bookkeeper', department: 'finance', color: 'cyan', initials: 'MT' },
+  { id: 'research', name: 'Henry', role: 'Market Researcher', department: 'research', color: 'magenta', initials: 'HE' },
+  { id: 'legal', name: 'Margaret', role: 'Legal Advisor', department: 'legal', color: 'cyan', initials: 'MG' },
+  { id: 'people', name: 'Winston', role: 'People and HR Lead', department: 'people', color: 'yellow', initials: 'WI' },
+  { id: 'partners', name: 'Florence', role: 'Partnerships Lead', department: 'partners', color: 'magenta', initials: 'FL' },
+  { id: 'events', name: 'George', role: 'Events and Bookings Lead', department: 'events', color: 'cyan', initials: 'GE' },
+  { id: 'social', name: 'Mabel', role: 'Social Media Manager', department: 'social', color: 'yellow', initials: 'MB' },
+  { id: 'data', name: 'Rupert', role: 'Data Analyst', department: 'data', color: 'magenta', initials: 'RP' },
+  { id: 'training', name: 'Stanley', role: 'Trainer', department: 'training', color: 'cyan', initials: 'ST' },
+  { id: 'security', name: 'Agnes', role: 'Security Lead', department: 'security', color: 'yellow', initials: 'AG' },
 ];
 
 const COMPANY = {
@@ -172,10 +205,59 @@ function shortText(s, n) {
   return t.length > n ? t.slice(0, n - 1).trim() + '…' : t;
 }
 
+function paDigest() {
+  const today = dateKey(new Date());
+  const active = state.tasks.filter((t) => ACTIVE.includes(t.status));
+  const queued = state.tasks.filter((t) => t.status === 'queued');
+  const doneToday = state.tasks.filter((t) => t.status === 'done' && t.completedAt && dateKey(t.completedAt) === today);
+  const busy = state.agents.filter((a) => active.some((t) => t.agentId === a.id));
+  const deptName = (id) => (DEPARTMENTS.find((d) => d.id === id) || {}).name || id;
+  const agentName = (id) => (state.agents.find((a) => a.id === id) || {}).name || 'Agent';
+
+  const lines = [];
+  lines.push('PA REPORT TO SAV — ' + today);
+  lines.push('');
+  lines.push('Team: ' + busy.length + ' of ' + state.agents.length + ' agents are working right now. ' + queued.length + ' tasks wait in the queue.');
+  lines.push('');
+  if (active.length) {
+    lines.push('Working now (' + active.length + '):');
+    for (const t of active.slice(0, 12)) {
+      lines.push('• ' + agentName(t.agentId) + ' (' + deptName(t.department) + '): "' + t.title + '" — ' + t.status);
+    }
+    if (active.length > 12) lines.push('• …and ' + (active.length - 12) + ' more tasks in progress.');
+  } else {
+    lines.push('Working now: none. The office is quiet.');
+  }
+  lines.push('');
+  if (doneToday.length) {
+    lines.push('Done today (' + doneToday.length + '):');
+    for (const t of doneToday.slice(0, 12)) {
+      lines.push('• ' + agentName(t.agentId) + ' finished "' + t.title + '"');
+    }
+    if (doneToday.length > 12) lines.push('• …and ' + (doneToday.length - 12) + ' more tasks done.');
+  } else {
+    lines.push('Done today: nothing finished yet. I will keep watching.');
+  }
+  lines.push('');
+  if (queued.length) {
+    lines.push('Next in queue: "' + queued[0].title + '" for ' + agentName(queued[0].agentId) + '.');
+  } else {
+    lines.push('Next in queue: nothing. Give me or any agent a task when you are ready.');
+  }
+  lines.push('');
+  lines.push('— Charlotte, your PA');
+  return lines.join('\n');
+}
+
 function demoReply(agent, task) {
   const t = shortText(task.title, 90);
   const d = shortText(task.description, 140);
   const notes = d ? '\n• Notes I used: ' + d : '';
+
+  if (agent.department === 'office') {
+    return 'DEMO REPLY (scripted, no AI key connected)\n\n' +
+      'PA report for "' + t + '"' + notes + '\n\n' + paDigest();
+  }
 
   const byDept = {
     management:
@@ -250,6 +332,78 @@ function demoReply(agent, task) {
       '• Rule: keep costs under 30% of income for this task.\n' +
       '• Keep a simple table: date, item, money in, money out.\n' +
       '• Next step: add this task to the weekly money sheet.',
+
+    research:
+      'Research notes for "' + t + '"' + notes + '\n\n' +
+      '• Question: what do we need to know before we spend time or money?\n' +
+      '• Sources: check 5 pages, 5 posts and 5 comments in the same market.\n' +
+      '• Find 3 patterns: what people ask, what they complain about, what they pay for.\n' +
+      '• Write the answer in 5 short lines with one link for each claim.\n' +
+      '• Next step: pick the one idea that is easiest to test this week.',
+
+    legal:
+      'Legal check for "' + t + '"' + notes + '\n\n' +
+      '• Who owns the work? Make the owner and the rights clear in writing.\n' +
+      '• Use a simple one-page agreement: scope, price, date and payment terms.\n' +
+      '• Check music samples and images for rights before you publish.\n' +
+      '• Keep a copy of every signed deal in one folder.\n' +
+      '• Note: this is a simple check, not formal legal advice.',
+
+    people:
+      'People plan for "' + t + '"' + notes + '\n\n' +
+      '• List the roles needed for this task and what each person must do.\n' +
+      '• Write a short brief that fits on one screen.\n' +
+      '• Ask 3 people and pick the one who shows real work.\n' +
+      '• Set a start date, a check-in day and a fair pay range.\n' +
+      '• Next step: write the one-page brief and share it.',
+
+    partners:
+      'Partner plan for "' + t + '"' + notes + '\n\n' +
+      '• Target list: 10 people or pages that already serve the same fans.\n' +
+      '• Offer: what they get, what SAV gets, and why it is easy to say yes.\n' +
+      '• First message: one short line with one clear idea.\n' +
+      '• Follow up after 3 days and keep a simple list of replies.\n' +
+      '• Next step: send the first 5 messages today.',
+
+    events:
+      'Events plan for "' + t + '"' + notes + '\n\n' +
+      '• List 10 venues, shows or promoters that fit the SAV sound.\n' +
+      '• Send a short pack: a 30-second mix, two photos and one line on the crowd.\n' +
+      '• Ask for a date, a fee range and what the venue needs from SAV.\n' +
+      '• Track every booking in one list with dates and answers.\n' +
+      '• Next step: send the pack to the first 5 names.',
+
+    social:
+      'Social plan for "' + t + '"' + notes + '\n\n' +
+      '• Post one short clip or picture with a clear first line.\n' +
+      '• Write a caption with one question so people comment.\n' +
+      '• Answer every comment within a day with a friendly short reply.\n' +
+      '• Use 3 to 5 tags that fit the topic, not random tags.\n' +
+      '• Next step: make the post and set a reminder to answer comments.',
+
+    data:
+      'Data check for "' + t + '"' + notes + '\n\n' +
+      '• Pick 3 numbers to watch: views, clicks and sales or replies.\n' +
+      '• Write them in a simple table for each day of the week.\n' +
+      '• Look for the best day, the best post and the best price.\n' +
+      '• Stop anything that gives no result after 7 days.\n' +
+      '• Next step: fill in the table for today.',
+
+    training:
+      'Training note for "' + t + '"' + notes + '\n\n' +
+      '• Goal: learn one skill in 30 minutes a day for 5 days.\n' +
+      '• Day 1: read a short guide. Day 2: copy a simple example.\n' +
+      '• Day 3: do it alone. Day 4: fix one mistake. Day 5: show the result.\n' +
+      '• Write what you learned in 5 lines so you can use it again.\n' +
+      '• Next step: pick the first 30-minute lesson.',
+
+    security:
+      'Security check for "' + t + '"' + notes + '\n\n' +
+      '• Turn on two-step login on every account that holds money or posts.\n' +
+      '• Keep keys and passwords out of chats, screens and public files.\n' +
+      '• Check who can open each folder and remove people who should not.\n' +
+      '• Save a backup of important files in a second place.\n' +
+      '• Next step: check the main accounts today.',
   };
 
   const text = byDept[agent.department] || byDept.management;
@@ -260,6 +414,7 @@ function demoCeoPlan(goal) {
   const g = shortText(goal, 90);
   return [
     { department: 'management', title: 'Set the plan and weekly targets for: ' + g, description: 'Write 3 clear targets and a check-in time for the team.' },
+    { department: 'office', title: 'Make a PA check-in list for: ' + g, description: 'List the people to ask, the questions to ask and the report time.' },
     { department: 'sales', title: 'Find 10 leads and 3 partners for: ' + g, description: 'List the best people to contact and write the first message.' },
     { department: 'marketing', title: 'Write a 7-day promo plan for: ' + g, description: 'Posts, small ads and one clear call to action.' },
     { department: 'design', title: 'Design promo visuals for: ' + g, description: 'One feed post and one story in the LIXAN.CC neon style.' },
@@ -268,6 +423,15 @@ function demoCeoPlan(goal) {
     { department: 'music', title: 'Create a sound idea for: ' + g, description: 'Short loop or jingle that fits the SAV sound.' },
     { department: 'support', title: 'Prepare customer replies about: ' + g, description: 'Five common questions and short friendly answers.' },
     { department: 'finance', title: 'Make a simple budget for: ' + g, description: 'Expected income, costs and a safe spending limit.' },
+    { department: 'research', title: 'Research the market for: ' + g, description: 'Find what people ask, what they pay and who does it well.' },
+    { department: 'legal', title: 'List the legal checks for: ' + g, description: 'Rights, contracts and simple rules to follow.' },
+    { department: 'people', title: 'Plan who is needed for: ' + g, description: 'List the roles, duties and a fair pay range.' },
+    { department: 'partners', title: 'Find 5 partner ideas for: ' + g, description: 'People or pages that can help reach the same fans.' },
+    { department: 'events', title: 'Find 5 event or booking chances for: ' + g, description: 'Venues, shows or promoters to contact.' },
+    { department: 'social', title: 'Write the social posts for: ' + g, description: 'Three short posts with captions and a call to action.' },
+    { department: 'data', title: 'Pick 3 numbers to track for: ' + g, description: 'Choose the numbers and a simple way to write them down.' },
+    { department: 'training', title: 'Write a short guide about: ' + g, description: 'Five simple lessons SAV can learn in 30 minutes a day.' },
+    { department: 'security', title: 'Check account safety for: ' + g, description: 'Two-step login, keys and backups for the accounts used.' },
   ];
 }
 
@@ -294,7 +458,7 @@ async function generateCeoPlan(goal) {
     'You are Victoria, the CEO agent of LIXAN.CC, an AI-run digital company founded by Anathi Sithole (SAV), music producer and DJ. ' +
     'Break the goal into tasks for the departments. Return ONLY a JSON array. No text before or after. ' +
     'Each item must be an object with keys: "department" (one of ' + deptIds + '), "title" (short, max 90 characters), "description" (one or two simple sentences). ' +
-    'Give exactly one task per department, 9 items in total. Use plain English.';
+    'Give exactly one task per department, ' + DEPARTMENTS.length + ' items in total. Use plain English.';
   const user = 'Goal from SAV: ' + goal;
 
   try {
@@ -316,7 +480,7 @@ async function generateCeoPlan(goal) {
       plan.push({ department: dept, title, description: shortText(item.description || '', 300) });
     }
     if (!plan.length) throw new Error('Empty plan');
-    return { plan: plan.slice(0, 12), mode: res.mode };
+    return { plan: plan.slice(0, 24), mode: res.mode };
   } catch (err) {
     console.error('CEO plan AI failed:', err.message);
     return { plan: demoCeoPlan(goal), mode: 'demo', fallback: true };
@@ -760,6 +924,17 @@ async function handleApi(req, res, pathname) {
     }
     save();
     return sendJson(res, 201, { goalId, mode, count: created.length });
+  }
+
+  if (method === 'POST' && pathname === '/api/pa/report') {
+    const pa = getAgent('pa');
+    const report = paDigest();
+    if (pa) {
+      logAgent(pa, 'Sent a PA report to SAV', null);
+      addEvent('pa_report', pa, null, 'Charlotte (PA) sent a company report to SAV');
+    }
+    save();
+    return sendJson(res, 200, { report, at: iso() });
   }
 
   const requeue = pathname.match(/^\/api\/tasks\/([A-Za-z0-9_]+)\/requeue$/);
