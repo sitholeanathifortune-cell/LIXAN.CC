@@ -363,7 +363,14 @@ function loadState() {
       if (parsed && Array.isArray(parsed.tasks) && Array.isArray(parsed.agents) && parsed.agents.length) {
         parsed.company = COMPANY;
         for (const def of AGENT_DEFS) {
-          if (!parsed.agents.find((a) => a.id === def.id)) {
+          const existing = parsed.agents.find((a) => a.id === def.id);
+          if (existing) {
+            existing.name = def.name;
+            existing.role = def.role;
+            existing.initials = def.initials;
+            existing.color = def.color;
+            existing.department = def.department;
+          } else {
             parsed.agents.push({ ...def, status: 'idle', statusSince: iso(), currentTaskId: null, stats: { done: 0 }, activity: [] });
           }
         }
