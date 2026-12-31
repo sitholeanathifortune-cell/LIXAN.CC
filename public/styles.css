@@ -367,9 +367,9 @@ main {
 .feed li { display: flex; gap: 9px; font-size: 13px; color: var(--text); align-items: flex-start; }
 .feed li .when { color: var(--muted); font-size: 11px; white-space: nowrap; padding-top: 1px; }
 .feed li .feed-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--magenta); margin-top: 6px; flex-shrink: 0; box-shadow: 0 0 8px rgba(255, 43, 214, 0.6); }
-.feed li.e-done .feed-dot { background: var(--green); box-shadow: 0 0 8px rgba(56, 242, 160, 0.6); }
-.feed li.e-started .feed-dot, .feed li.e-review .feed-dot { background: var(--cyan); box-shadow: 0 0 8px rgba(0, 229, 255, 0.6); }
-.feed li.e-boot .feed-dot, .feed li.e-goal .feed-dot { background: var(--yellow); box-shadow: 0 0 8px rgba(255, 230, 0, 0.6); }
+.feed li.e-task-done .feed-dot { background: var(--green); box-shadow: 0 0 8px rgba(56, 242, 160, 0.6); }
+.feed li.e-task-started .feed-dot, .feed li.e-task-review .feed-dot { background: var(--cyan); box-shadow: 0 0 8px rgba(0, 229, 255, 0.6); }
+.feed li.e-boot .feed-dot, .feed li.e-goal-planned .feed-dot, .feed li.e-pa-report .feed-dot { background: var(--yellow); box-shadow: 0 0 8px rgba(255, 230, 0, 0.6); }
 
 /* ----------------------------------------------------------------- office */
 
@@ -414,7 +414,6 @@ main {
 .room-head b { display: block; font-size: 15px; }
 .room-head small { color: var(--muted); font-size: 12px; }
 .room-count { margin-left: auto; font-size: 11px; color: var(--muted); white-space: nowrap; }
-.room-tag { color: var(--muted); font-size: 12.5px; margin: 0 0 12px; min-height: 36px; }
 
 .desk {
   display: flex;
@@ -628,39 +627,6 @@ main {
 .monitor .screen .txt { align-self: center; }
 .monitor .stand { width: 16px; height: 7px; background: #16244f; border-radius: 0 0 3px 3px; }
 
-.mug {
-  position: absolute;
-  left: 16%;
-  bottom: 34px;
-  width: 12px; height: 13px;
-  border-radius: 2px 2px 4px 4px;
-  background: #16244f;
-  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-  z-index: 4;
-}
-.mug::before {
-  content: "";
-  position: absolute; right: -6px; top: 3px;
-  width: 6px; height: 7px;
-  border: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent);
-  border-left: none;
-  border-radius: 0 5px 5px 0;
-}
-.mug i {
-  position: absolute; bottom: 100%;
-  width: 2px; height: 6px;
-  border-radius: 999px;
-  background: rgba(233, 242, 255, 0.35);
-  animation: steam 2.2s ease-in-out infinite;
-}
-.mug i:nth-child(1) { left: 2px; }
-.mug i:nth-child(2) { left: 7px; animation-delay: 0.7s; }
-@keyframes steam {
-  0% { opacity: 0; transform: translateY(2px) scaleY(0.6); }
-  50% { opacity: 0.7; }
-  100% { opacity: 0; transform: translateY(-8px) scaleY(1.2); }
-}
-
 /* ------------------------------------------------------------------ tasks */
 
 .forms {
@@ -672,7 +638,6 @@ main {
 .form-card { display: flex; flex-direction: column; gap: 11px; }
 .form-card .sec-title { margin: 0 0 2px; }
 .magenta-edge { border-color: rgba(255, 43, 214, 0.28); }
-.form-card.magenta-edge::before { content: none; }
 
 .field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
 input, textarea, select {
