@@ -69,20 +69,20 @@ The server runs a worker loop every second.
 Each agent does one task at a time.
 A task moves through four steps with times: **planned → doing → review → done**.
 
-Departments and agents (19 departments, 32 agents):
+Departments and agents (19 departments, 34 agents):
 
 | Department | Agents |
 |---|---|
 | Management / CEO | Victoria (CEO), Eleanor (Operations Manager) |
 | Office / PA | Charlotte (Personal Assistant to SAV) |
 | Sales | Oliver (Sales Lead), Arthur (Outreach Agent), Ruth (Account Manager) |
-| Marketing and Ads | Harriet (Growth and Ads Lead), Miles (SEO Specialist) |
+| Marketing and Ads | Harriet (Growth and Ads Lead), Miles (SEO Specialist), Priya (Chief Marketing Officer) |
 | Design | Beatrice (Brand Designer), Julian (Illustrator) |
 | Development / Web | Archie (Web Developer), Colin (App Developer), Doris (QA Tester) |
 | Content and Video | Poppy (Content Producer), Ernest (Script Writer), Hilda (Video Editor) |
 | Music | Freddie (Music Producer), Rita (Sound Engineer), Oscar (Playlist Curator) |
 | Support / Customer Care | Grace (Customer Care Lead), Nora (Support Agent) |
-| Finance | Edward (Finance Lead), Martin (Bookkeeper) |
+| Finance | Edward (Finance Lead), Martin (Bookkeeper), Diana (Chief Financial Officer) |
 | Research | Henry (Market Researcher) |
 | Legal | Margaret (Legal Advisor) |
 | People / HR | Winston (People and HR Lead) |
@@ -121,7 +121,7 @@ If a live AI call fails, the agent uses a demo reply and the app logs it. The of
 
 Everything runs and can be watched without paying anything:
 
-- All 32 agents, rooms, desks, status lights, progress bars and animations.
+- All 34 agents, rooms, desks, status lights, progress bars and animations.
 - The worker loop and the four task steps with times.
 - Six starter tasks on first start, so the office is busy right away.
 - Creating tasks from the form, for a department or a specific agent.
