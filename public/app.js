@@ -440,7 +440,7 @@ function renderModal() {
     (t.status !== 'queued' ? '<div style="margin-bottom:14px">' + barHtml(t) + '</div>' : '') +
     resultHtml(t) +
     '<div class="modal-actions">' +
-      (a ? '<button type="button" class="btn ghost small" data-agent="' + esc(a.id) + '">Open ' + esc(a.name) + '\'s desk</button>' : '') +
+      (a ? '<button type="button" class="btn ghost small" data-agent="' + esc(a.id) + '">Open ' + esc(a.name) + '\\'s desk</button>' : '') +
       (!active ? '<button type="button" class="btn ghost small" data-requeue="' + esc(t.id) + '">Run this task again</button>' : '') +
     '</div>';
 }
@@ -525,11 +525,11 @@ async function onGoalSubmit(e) {
   if (!goal) return;
   btn.disabled = true;
   const oldText = btn.textContent;
-  btn.textContent = 'Nova is planning…';
+  btn.textContent = 'Victoria is planning…';
   try {
     const out = await postJson('/api/ceo/plan', { goal });
     e.target.reset();
-    toast('Nova split the goal into ' + out.count + ' tasks' + (out.mode === 'demo' ? ' (demo plan, no AI key connected).' : '.'));
+    toast('Victoria split the goal into ' + out.count + ' tasks' + (out.mode === 'demo' ? ' (demo plan, no AI key connected).' : '.'));
     await fetchState();
   } catch (err) {
     toast(err.message, true);
