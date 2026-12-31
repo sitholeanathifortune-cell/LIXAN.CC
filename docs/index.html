@@ -1,194 +1,205 @@
 <!doctype html>
-<!-- LIXAN.CC landing page. Live office app: run `npm start` on your PC, then open http://localhost:3311 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LIXAN.CC — An AI company you can open and watch</title>
-  <meta name="description" content="LIXAN.CC is an AI-run digital company founded by Anathi Sithole (SAV). Every department has its own AI agent. The live office app runs on your own PC.">
+  <title>LIXAN.CC — Live office simulation</title>
+  <meta name="description" content="LIXAN.CC: an AI company you can open and watch. Live office simulation with 34 AI agents across 19 departments.">
   <meta name="theme-color" content="#060a1a">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a1a'/%3E%3Cpolygon points='32,6 54,19 54,45 32,58 10,45 10,19' fill='none' stroke='%2300f0ff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 20 v24 h16' fill='none' stroke='%23e9f2ff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='21' r='3' fill='%23ffe600'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,5 55,18.5 55,45.5 32,59 9,45.5 9,18.5' fill='%23060a1a' stroke='%2300e5ff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M25 20 v23 h16' fill='none' stroke='%23e9f2ff' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='21' r='3' fill='%23ffe600'/%3E%3C/svg%3E">
   <style>
-    :root {
-      --navy: #050818;
-      --panel: rgba(12, 20, 50, 0.78);
-      --line: rgba(0, 240, 255, 0.18);
-      --cyan: #00f0ff;
-      --magenta: #ff2bd6;
-      --yellow: #ffe600;
-      --text: #e9f2ff;
-      --muted: #8da2c9;
-      --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      color: var(--text);
-      font-family: var(--font);
-      font-size: 16px;
-      line-height: 1.55;
-      background:
-        radial-gradient(900px 600px at 10% -10%, rgba(0, 240, 255, 0.16), transparent 60%),
-        radial-gradient(800px 600px at 100% 0%, rgba(255, 43, 214, 0.14), transparent 60%),
-        radial-gradient(700px 500px at 50% 110%, rgba(255, 230, 0, 0.08), transparent 60%),
-        var(--navy);
-      background-attachment: fixed;
-    }
-    .grid {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image:
-        linear-gradient(rgba(0, 240, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse at 50% 15%, #000 20%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 15%, #000 20%, transparent 80%);
-    }
-    main { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 34px 20px 70px; }
-
-    header.hero { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; padding: 10px 0 26px; }
-    .logo { width: 132px; height: 132px; flex-shrink: 0; filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.45)); animation: float 5s ease-in-out infinite; }
-    @keyframes float { 50% { transform: translateY(-6px); } }
-    .name { margin: 0 0 6px; font-size: 54px; letter-spacing: 3px; line-height: 1; font-weight: 800; }
-    .name span { color: var(--magenta); text-shadow: 0 0 24px rgba(255, 43, 214, 0.5); }
-    .tagline { margin: 0 0 10px; color: var(--yellow); font-weight: 700; font-size: 18px; }
-    .mission { margin: 0 0 14px; color: #c8d6f2; max-width: 620px; }
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      font-size: 12.5px; padding: 4px 12px; border-radius: 999px;
-      border: 1px solid rgba(0, 240, 255, 0.32); color: var(--cyan); background: rgba(0, 240, 255, 0.06);
-    }
-
-    .run {
-      margin: 8px 0 30px;
-      border-radius: 18px;
-      padding: 20px 22px;
-      background: linear-gradient(180deg, rgba(0, 240, 255, 0.07), transparent 60%), var(--panel);
-      border: 1px solid rgba(0, 240, 255, 0.34);
-      box-shadow: 0 0 34px rgba(0, 240, 255, 0.08);
-      backdrop-filter: blur(6px);
-    }
-    .run h2 { margin: 0 0 6px; font-size: 19px; }
-    .run p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
-    pre {
-      margin: 0 0 12px; padding: 13px 15px; border-radius: 12px; overflow-x: auto;
-      background: rgba(3, 7, 22, 0.9); border: 1px solid rgba(140, 170, 230, 0.2);
-      color: var(--text); font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: 14px; line-height: 1.7;
-    }
-    pre b { color: var(--cyan); font-weight: 600; }
-    .open {
-      display: inline-block; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px;
-      color: #031018; background: linear-gradient(90deg, var(--cyan), #6ff6ff);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.35); text-decoration: none; margin-right: 8px;
-    }
-    .note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
-
-    h2.sec { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-    .depts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 34px; }
-    .dept {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 15px; padding: 13px 14px;
-      display: flex; align-items: center; gap: 12px; backdrop-filter: blur(6px);
-    }
-    .dept .ico {
-      width: 38px; height: 38px; flex-shrink: 0; border-radius: 11px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 18px; color: var(--cyan); background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.32);
-    }
-    .dept b { display: block; font-size: 15px; }
-    .dept small { color: var(--muted); font-size: 12.5px; line-height: 1.35; display: block; }
-
-    .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 34px; }
-    .how div { background: var(--panel); border: 1px solid var(--line); border-radius: 15px; padding: 14px; font-size: 13.5px; color: var(--muted); }
-    .how b { display: block; color: var(--cyan); margin-bottom: 4px; font-size: 14px; }
-
-    footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    footer a { color: var(--cyan); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-
-    @media (max-width: 700px) {
-      main { padding: 22px 16px 50px; }
-      .hero { gap: 16px; padding-bottom: 20px; }
-      .logo { width: 88px; height: 88px; }
-      .name { font-size: 36px; letter-spacing: 2px; }
-      .tagline { font-size: 16px; }
-      .how { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) { .logo { animation: none; } }
+    :root{--navy:#060a1a;--panel:rgba(12,20,50,.78);--line:rgba(0,240,255,.18);--cyan:#00f0ff;--magenta:#ff2bd6;--yellow:#ffe600;--text:#e9f2ff;--muted:#8da2c9;--green:#3cffa0;--orange:#ff8a3d;}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{min-height:100vh;color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5;background:radial-gradient(900px 600px at 10% -10%,rgba(0,240,255,.16),transparent 60%),radial-gradient(800px 600px at 100% 0%,rgba(255,43,214,.14),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(255,230,0,.08),transparent 60%),var(--navy);background-attachment:fixed}
+    .bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,240,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 15%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 15%,#000 20%,transparent 80%)}
+    main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+    header.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 18px;margin-bottom:18px;border:1px solid var(--line);border-radius:16px;background:rgba(8,14,34,.72);backdrop-filter:blur(8px)}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+    .logo{width:40px;height:40px;filter:drop-shadow(0 0 12px rgba(0,240,255,.45))}
+    .brand-text b{display:block;font-size:18px;letter-spacing:2px}.brand-text small{color:var(--muted);font-size:11px}
+    .brand-text span{color:var(--magenta)}
+    .topbar .title{margin-left:auto;font-size:13px;color:var(--muted)}
+    .mode{padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--cyan)}
+    h1{margin:0 0 4px;font-size:26px;letter-spacing:1px}h1 span{color:var(--magenta)}
+    .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+    .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;backdrop-filter:blur(6px)}
+    .stat .n{font-size:26px;font-weight:800;color:var(--cyan)}.stat .l{font-size:12px;color:var(--muted)}
+    .building{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:20px;backdrop-filter:blur(6px)}
+    .building h2{margin:0 0 12px;font-size:16px;color:var(--cyan);letter-spacing:.5px}
+    .floors{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+    .floor{background:rgba(6,10,26,.6);border:1px solid var(--line);border-radius:14px;padding:12px}
+    .floor-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .floor-icon{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:rgba(0,240,255,.1);border:1px solid var(--line);color:var(--cyan);font-size:15px}
+    .floor-name{font-weight:700;font-size:14px}.floor-tag{font-size:11px;color:var(--muted)}
+    .agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+    .agent{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:rgba(12,20,50,.5);border:1px solid rgba(0,240,255,.1)}
+    .avatar{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;border:1px solid var(--line)}
+    .agent-info{min-width:0}.agent-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agent-role{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .status{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-left:auto}
+    .status.working{background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:pulse 1.4s infinite}
+    .status.waiting{background:var(--orange);box-shadow:0 0 8px var(--orange)}
+    .status.idle{background:var(--muted)}
+    .status.done{background:var(--green);box-shadow:0 0 8px var(--green)}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+    .feed-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(6px)}
+    .feed-panel h2{margin:0 0 10px;font-size:16px;color:var(--cyan)}
+    .feed{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto}
+    .feed li{padding:7px 0;border-bottom:1px solid rgba(0,240,255,.08);font-size:13px;color:var(--muted)}
+    .feed li b{color:var(--text)}
+    .feed li .when{color:var(--cyan);font-size:11px;margin-right:6px}
+    .legend{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 14px;font-size:12px;color:var(--muted)}
+    .legend span{display:flex;align-items:center;gap:6px}.legend i{width:8px;height:8px;border-radius:50%}
+    .legend .working{background:var(--cyan)}.legend .waiting{background:var(--orange)}.legend .idle{background:var(--muted)}.legend .done{background:var(--green)}
+    footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    footer a{color:var(--cyan);text-decoration:none}
+    @media(max-width:640px){.floors{grid-template-columns:1fr}.agents{grid-template-columns:1fr 1fr}}
   </style>
 </head>
 <body>
-  <div class="grid" aria-hidden="true"></div>
-  <main>
-    <header class="hero">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#">
       <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-        <defs>
-          <linearGradient id="hex" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#00f0ff"/>
-            <stop offset=".5" stop-color="#ff2bd6"/>
-            <stop offset="1" stop-color="#ffe600"/>
-          </linearGradient>
-        </defs>
-        <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="rgba(0,240,255,.07)" stroke="url(#hex)" stroke-width="3.5" stroke-linejoin="round"/>
-        <polygon points="32,12 49,21.9 49,42.1 32,52 15,42.1 15,21.9" fill="none" stroke="rgba(255,43,214,.35)" stroke-width="1"/>
-        <path d="M24 19 v25 h17" fill="none" stroke="#e9f2ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="47" cy="20" r="3" fill="#ffe600"/>
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset=".5" stop-color="#ff2bd6"/><stop offset="1" stop-color="#ffe600"/></linearGradient></defs>
+        <polygon points="32,5 55,18.5 55,45.5 32,59 9,45.5 9,18.5" fill="rgba(0,229,255,.07)" stroke="url(#lg1)" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M25 20 v23 h16" fill="none" stroke="#e9f2ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="47" cy="21" r="3" fill="#ffe600"/>
       </svg>
-      <div>
-        <h1 class="name">LIXAN<span>.CC</span></h1>
-        <p class="tagline">An AI company you can open and watch.</p>
-        <p class="mission">LIXAN.CC is a digital company run by 32 AI agents in 19 departments, doing real tasks in the open, so SAV can see the whole business in one place. Charlotte, the PA, reports back to SAV on what every team is doing.</p>
-        <div class="chips">
-          <span class="chip">Founder: Anathi Sithole (SAV)</span>
-          <span class="chip">HIVE.IX family</span>
-          <span class="chip">Made in South Africa</span>
-        </div>
-      </div>
-    </header>
-
-    <section class="run" aria-label="How to open the live office app">
-      <h2>Open the live office app on your PC</h2>
-      <p>This page is a preview. The real office — rooms, desks, working agents and reports — runs on your own computer. It is not hosted here.</p>
-      <pre><b>cd lixan</b>
-<b>npm install</b>
-<b>npm start</b></pre>
-      <a class="open" href="http://localhost:3311" rel="noopener">Open http://localhost:3311</a>
-      <p class="note">Start the app first, then open the link. It needs Node.js 18 or newer. No API key is needed to watch it work: with no key it runs in DEMO mode with scripted replies. Add an OpenAI or Gemini key to <code>.env</code> for live AI replies. GitHub Pages cannot run the Node.js server, so the live app stays on your PC.</p>
+      <span class="brand-text"><b>LIXAN<span>.CC</span></b><small>Live office simulation</small></span>
+    </a>
+    <span class="title">AI company founded by Anathi Sithole (SAV) · HIVE.IX family</span>
+    <span class="mode" id="modeBadge">LIVE SIM</span>
+  </header>
+  <main>
+    <h1>LIXAN<span>.CC</span> office</h1>
+    <p class="sub">A digital company run by AI agents. One room per department, one agent per desk. Watch them work in real time.</p>
+    <div class="stats" id="stats"></div>
+    <div class="legend"><span><i class="working"></i> Working</span><span><i class="waiting"></i> Waiting</span><span><i class="idle"></i> Idle</span><span><i class="done"></i> Done</span></div>
+    <section class="building">
+      <h2>🏢 The building — floors and rooms</h2>
+      <div class="floors" id="floors"></div>
     </section>
-
-    <h2 class="sec">Departments and agents</h2>
-    <section class="depts" aria-label="Departments">
-      <div class="dept"><span class="ico">♛</span><div><b>Management / CEO</b><small>Victoria (CEO) and Eleanor (Operations) set the plan and break big goals into tasks.</small></div></div>
-      <div class="dept"><span class="ico">✉</span><div><b>Office / PA</b><small>Charlotte checks every team and reports back to SAV.</small></div></div>
-      <div class="dept"><span class="ico">◎</span><div><b>Sales</b><small>Oliver, Arthur and Ruth find leads, follow up and close deals.</small></div></div>
-      <div class="dept"><span class="ico">▲</span><div><b>Marketing and Ads</b><small>Harriet and Miles run campaigns, ads, growth and SEO.</small></div></div>
-      <div class="dept"><span class="ico">✦</span><div><b>Design</b><small>Beatrice and Julian make logos, posters and brand visuals.</small></div></div>
-      <div class="dept"><span class="ico">⌘</span><div><b>Development / Web</b><small>Archie, Colin and Doris build websites, apps and test them.</small></div></div>
-      <div class="dept"><span class="ico">▶</span><div><b>Content and Video</b><small>Poppy, Ernest and Hilda write, produce and edit content.</small></div></div>
-      <div class="dept"><span class="ico">♪</span><div><b>Music</b><small>Freddie, Rita and Oscar support SAV (BandLab: SAVAGEAGENT45) with beats, sound and playlists.</small></div></div>
-      <div class="dept"><span class="ico">☎</span><div><b>Support / Customer Care</b><small>Grace and Nora answer customers and solve problems.</small></div></div>
-      <div class="dept"><span class="ico">▦</span><div><b>Finance</b><small>Edward and Martin track money, costs and simple budgets.</small></div></div>
-      <div class="dept"><span class="ico">◈</span><div><b>Research</b><small>Henry studies the market, trends and what people want.</small></div></div>
-      <div class="dept"><span class="ico">§</span><div><b>Legal</b><small>Margaret checks contracts, rights and simple rules.</small></div></div>
-      <div class="dept"><span class="ico">◉</span><div><b>People / HR</b><small>Winston helps the team and finds the right people for each job.</small></div></div>
-      <div class="dept"><span class="ico">⇄</span><div><b>Partnerships</b><small>Florence finds partners and keeps good business friends.</small></div></div>
-      <div class="dept"><span class="ico">★</span><div><b>Events and Bookings</b><small>George books DJ sets, shows and events for SAV.</small></div></div>
-      <div class="dept"><span class="ico">◐</span><div><b>Social Media</b><small>Mabel posts, answers comments and grows the pages.</small></div></div>
-      <div class="dept"><span class="ico">▤</span><div><b>Data and Analytics</b><small>Rupert reads the numbers and shows what works.</small></div></div>
-      <div class="dept"><span class="ico">✎</span><div><b>Training</b><small>Stanley writes short guides so SAV and the team learn faster.</small></div></div>
-      <div class="dept"><span class="ico">⛨</span><div><b>Security</b><small>Agnes keeps accounts, keys and data safe.</small></div></div>
+    <section class="feed-panel">
+      <h2>📡 Live activity</h2>
+      <ul class="feed" id="feed"></ul>
     </section>
-
-    <h2 class="sec">How it works</h2>
-    <section class="how" aria-label="How LIXAN.CC works">
-      <div><b>1. Watch the office</b>Every room has a desk for its agent, with a status light, the current task and a progress bar.</div>
-      <div><b>2. Give work</b>Give a task to a department or agent. Give a big goal to the CEO and Victoria splits it into one task per department.</div>
-      <div><b>3. Check reports</b>The Reports page shows what each agent did today and what it is working on now. Click "Ask Charlotte for a report" to get a PA report to SAV. State is saved on your PC.</div>
-    </section>
-
     <footer>
-      <span>LIXAN.CC — founded by Anathi Sithole (SAV), HIVE.IX family.</span>
-      <span><a href="https://github.com/sitholeanathifortune-cell/LIXAN.CC">Source code on GitHub</a></span>
+      <span>LIXAN.CC · founded by Anathi Sithole (SAV) · Made in South Africa</span>
+      <span><a href="https://github.com/sitholeanathifortune-cell/LIXAN.CC">Source code on GitHub</a> · Run <code>npm start</code> on your PC for the full app</span>
     </footer>
   </main>
+  <script>
+  const DEPARTMENTS = [
+    {id:'management',name:'Management / CEO',icon:'♛',tag:'Sets the plan and keeps teams on track.'},
+    {id:'office',name:'Office / PA',icon:'✉',tag:'Charlotte checks every team and reports to SAV.'},
+    {id:'sales',name:'Sales',icon:'◎',tag:'Finds leads, follows up and closes deals.'},
+    {id:'marketing',name:'Marketing and Ads',icon:'▲',tag:'Runs campaigns, ads and growth.'},
+    {id:'design',name:'Design',icon:'✦',tag:'Makes logos, posters and brand visuals.'},
+    {id:'development',name:'Development / Web',icon:'⌘',tag:'Builds websites, apps and tools.'},
+    {id:'content',name:'Content and Video',icon:'▶',tag:'Writes scripts, posts and video plans.'},
+    {id:'music',name:'Music',icon:'♪',tag:'Supports SAV as producer and DJ.'},
+    {id:'support',name:'Support / Customer Care',icon:'☎',tag:'Answers customers and solves problems.'},
+    {id:'finance',name:'Finance',icon:'▦',tag:'Tracks money, costs and budgets.'},
+    {id:'research',name:'Research',icon:'◈',tag:'Studies market, trends and demand.'},
+    {id:'legal',name:'Legal',icon:'§',tag:'Checks contracts, rights and rules.'},
+    {id:'people',name:'People / HR',icon:'◉',tag:'Helps the team and finds right people.'},
+    {id:'partners',name:'Partnerships',icon:'⇄',tag:'Finds partners and good business friends.'},
+    {id:'events',name:'Events and Bookings',icon:'★',tag:'Books DJ sets, shows and events.'},
+    {id:'social',name:'Social Media',icon:'◐',tag:'Posts, answers comments, grows pages.'},
+    {id:'data',name:'Data and Analytics',icon:'▤',tag:'Reads numbers and shows what works.'},
+    {id:'training',name:'Training',icon:'✎',tag:'Writes short guides to learn faster.'},
+    {id:'security',name:'Security',icon:'⛨',tag:'Keeps accounts, keys and data safe.'}
+  ];
+  const AGENTS = [
+    {id:'ceo',name:'Victoria',role:'Chief Executive (CEO)',dept:'management',init:'VI',color:'cyan'},
+    {id:'ops',name:'Eleanor',role:'Operations Manager',dept:'management',init:'EL',color:'magenta'},
+    {id:'pa',name:'Charlotte',role:'Personal Assistant to SAV (PA)',dept:'office',init:'CH',color:'cyan'},
+    {id:'sales',name:'Oliver',role:'Sales Lead',dept:'sales',init:'OL',color:'magenta'},
+    {id:'outreach',name:'Arthur',role:'Outreach Agent',dept:'sales',init:'AU',color:'cyan'},
+    {id:'accounts',name:'Ruth',role:'Account Manager',dept:'sales',init:'RU',color:'yellow'},
+    {id:'marketing',name:'Harriet',role:'Growth and Ads Lead',dept:'marketing',init:'HA',color:'yellow'},
+    {id:'cmo',name:'Priya',role:'Chief Marketing Officer (CMO)',dept:'marketing',init:'PR',color:'magenta'},
+    {id:'seo',name:'Miles',role:'SEO Specialist',dept:'marketing',init:'MI',color:'cyan'},
+    {id:'design',name:'Beatrice',role:'Brand Designer',dept:'design',init:'BE',color:'cyan'},
+    {id:'illustrator',name:'Julian',role:'Illustrator',dept:'design',init:'JU',color:'magenta'},
+    {id:'dev',name:'Archie',role:'Web Developer',dept:'development',init:'AR',color:'magenta'},
+    {id:'appdev',name:'Colin',role:'App Developer',dept:'development',init:'CO',color:'cyan'},
+    {id:'qa',name:'Doris',role:'QA Tester',dept:'development',init:'DO',color:'yellow'},
+    {id:'content',name:'Poppy',role:'Content Producer',dept:'content',init:'PO',color:'yellow'},
+    {id:'writer',name:'Ernest',role:'Script Writer',dept:'content',init:'ER',color:'cyan'},
+    {id:'editor',name:'Hilda',role:'Video Editor',dept:'content',init:'HI',color:'magenta'},
+    {id:'music',name:'Freddie',role:'Music Producer (SAV)',dept:'music',init:'FR',color:'cyan'},
+    {id:'sound',name:'Rita',role:'Sound Engineer',dept:'music',init:'RI',color:'magenta'},
+    {id:'playlist',name:'Oscar',role:'Playlist Curator',dept:'music',init:'OS',color:'yellow'},
+    {id:'support',name:'Grace',role:'Customer Care Lead',dept:'support',init:'GR',color:'magenta'},
+    {id:'helpdesk',name:'Nora',role:'Support Agent',dept:'support',init:'NO',color:'cyan'},
+    {id:'finance',name:'Edward',role:'Finance Lead',dept:'finance',init:'ED',color:'yellow'},
+    {id:'cfo',name:'Diana',role:'Chief Financial Officer (CFO)',dept:'finance',init:'DI',color:'magenta'},
+    {id:'bookkeeper',name:'Martin',role:'Bookkeeper',dept:'finance',init:'MT',color:'cyan'},
+    {id:'research',name:'Henry',role:'Market Researcher',dept:'research',init:'HE',color:'magenta'},
+    {id:'legal',name:'Margaret',role:'Legal Advisor',dept:'legal',init:'MG',color:'cyan'},
+    {id:'people',name:'Winston',role:'People and HR Lead',dept:'people',init:'WI',color:'yellow'},
+    {id:'partners',name:'Florence',role:'Partnerships Lead',dept:'partners',init:'FL',color:'magenta'},
+    {id:'events',name:'George',role:'Events and Bookings Lead',dept:'events',init:'GE',color:'cyan'},
+    {id:'social',name:'Mabel',role:'Social Media Manager',dept:'social',init:'MB',color:'yellow'},
+    {id:'data',name:'Rupert',role:'Data Analyst',dept:'data',init:'RP',color:'magenta'},
+    {id:'training',name:'Stanley',role:'Trainer',dept:'training',init:'ST',color:'cyan'},
+    {id:'security',name:'Agnes',role:'Security Lead',dept:'security',init:'AG',color:'yellow'}
+  ];
+  const COLOR = {cyan:'var(--cyan)',magenta:'var(--magenta)',yellow:'var(--yellow)'};
+  const STATUS = ['working','working','idle','waiting','done'];
+  const TASKS = [
+    'Write a welcome email for new clients','Plan a 7-day ad campaign','Design a neon poster','Build a landing page section',
+    'Script a 30-second promo video','Draft a beat pack idea','Answer open customer messages','Track this week costs',
+    'Research top 5 competitors','Review a simple contract','Write a short training guide','Check account security',
+    'Find 10 new leads','Post a short clip with caption','Book a DJ set for SAV','Make a simple budget'
+  ];
+  const agents = AGENTS.map(a=>({...a,status:STATUS[Math.floor(Math.random()*STATUS.length)],task:TASKS[Math.floor(Math.random()*TASKS.length)]}));
+  function byDept(id){return agents.filter(a=>a.dept===id)}
+  function renderStats(){
+    const working=agents.filter(a=>a.status==='working').length;
+    const waiting=agents.filter(a=>a.status==='waiting').length;
+    const done=agents.filter(a=>a.status==='done').length;
+    const idle=agents.filter(a=>a.status==='idle').length;
+    document.getElementById('stats').innerHTML=[
+      ['Agents on duty',agents.length],['Working',working],['Waiting',waiting],['Done today',done],['Idle',idle],['Departments',DEPARTMENTS.length]
+    ].map(([l,n])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  }
+  function renderFloors(){
+    const root=document.getElementById('floors');
+    root.innerHTML=DEPARTMENTS.map(d=>{
+      const list=byDept(d.id);
+      return `<div class="floor"><div class="floor-head"><span class="floor-icon">${d.icon}</span><div><div class="floor-name">${d.name}</div><div class="floor-tag">${d.tag}</div></div></div><div class="agents">${list.map(a=>`<div class="agent" data-id="${a.id}"><span class="avatar" style="color:${COLOR[a.color]}">${a.init}</span><div class="agent-info"><div class="agent-name">${a.name}</div><div class="agent-role">${a.role}</div></div><span class="status ${a.status}" title="${a.status}"></span></div>`).join('')}</div></div>`;
+    }).join('');
+  }
+  const feed=document.getElementById('feed');
+  function pushFeed(text){
+    const li=document.createElement('li');
+    const t=new Date().toLocaleTimeString();
+    li.innerHTML=`<span class="when">${t}</span>${text}`;
+    feed.prepend(li);
+    while(feed.children.length>40) feed.removeChild(feed.lastChild);
+  }
+  function tick(){
+    const a=agents[Math.floor(Math.random()*agents.length)];
+    const prev=a.status;
+    const next=STATUS[Math.floor(Math.random()*STATUS.length)];
+    a.status=next;
+    if(next!=='idle') a.task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    const el=document.querySelector(`.agent[data-id="${a.id}"] .status`);
+    if(el){el.className='status '+a.status;el.title=a.status}
+    const dept=DEPARTMENTS.find(d=>d.id===a.dept).name;
+    if(next==='working') pushFeed(`<b>${a.name}</b> (${dept}) started "${a.task}"`);
+    else if(next==='done') pushFeed(`<b>${a.name}</b> (${dept}) finished "${a.task}"`);
+    else if(next==='waiting') pushFeed(`<b>${a.name}</b> (${dept}) sent "${a.task}" for review`);
+    renderStats();
+  }
+  renderStats();renderFloors();
+  pushFeed('LIXAN.CC opened its doors. ' + agents.length + ' agents across ' + DEPARTMENTS.length + ' departments are on duty.');
+  agents.slice(0,6).forEach(a=>pushFeed(`<b>${a.name}</b> (${DEPARTMENTS.find(d=>d.id===a.dept).name}) is ${a.status}: "${a.task}"`));
+  setInterval(tick, 1800);
+  </script>
 </body>
 </html>
