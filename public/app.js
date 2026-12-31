@@ -10,7 +10,6 @@ const ui = {
   view: 'lobby',
   agentId: null,
   taskId: null,
-  depts: [],
   deptMap: {},
   agentMap: {},
 };
@@ -102,18 +101,17 @@ function render() {
   const d = ui.data;
   if (!d) return;
 
-  ui.depts = d.departments;
   ui.deptMap = {};
   d.departments.forEach((x) => { ui.deptMap[x.id] = x; });
   ui.agentMap = {};
   d.agents.forEach((x) => { ui.agentMap[x.id] = x; });
 
   renderMode(d);
-  renderLobby(d);
-  renderOffice(d);
-  renderBoard(d);
-  renderCompany(d);
-  renderReports(d);
+  if (ui.view === 'lobby') renderLobby(d);
+  else if (ui.view === 'office') renderOffice(d);
+  else if (ui.view === 'tasks') renderBoard(d);
+  else if (ui.view === 'company') renderCompany(d);
+  else if (ui.view === 'reports') renderReports(d);
   if (ui.agentId) renderDrawer();
   if (ui.taskId) renderModal();
 }
@@ -209,8 +207,7 @@ function deskHtml(a) {
           '<div class="head">' + esc(a.initials) + '</div>' +
           '<div class="torso"></div>' +
         '</div>' +
-        '<div class="mug"><i></i><i></i></div>' +
-        '<div class="desk-m"></div>' +
+      '<div class="desk-m"></div>' +
         '<div class="monitor ' + state + '"><div class="screen">' + screenHtml(state) + '</div><div class="stand"></div></div>' +
       '</div>' +
       '<div class="desk-top">' +
@@ -322,12 +319,11 @@ function renderReports(d) {
     statHtml(d.agents.filter(isBusy).length, 'Agents busy right now', '') +
     statHtml(doneToday(d), 'Tasks finished today', 'green') +
     statHtml(activeTasks(d), 'Tasks in progress', 'magenta') +
-    statHtml(d.agents.reduce((n, a) => n + a.doneToday, 0), 'Agent completions today', 'yellow');
+    statHtml(d.tasks.filter((t) => t.status === 'queued').length, 'Tasks in queue', 'yellow');
 
   $('#reportsAgents').innerHTML = d.agents.map((a) => {
     const t = a.currentTask;
     const acts = (a.activity || []).filter((x) => localDay(x.at) === today);
-    const doneList = d.tasks.filter((x) => x.agentId === a.id && x.status === 'done' && x.completedAt && localDay(x.completedAt) === today);
     return (
       '<div class="panel report-card">' +
         '<div class="report-head">' + avatarHtml(a) +
@@ -342,12 +338,9 @@ function renderReports(d) {
         (t
           ? '<div class="report-now"><b>Working on:</b> ' + esc(t.title) + ' <span style="color:var(--muted)">(' + esc(TASK_STATUS[t.status] || t.status) + ')</span></div>'
           : '<div class="report-now empty">Not working on a task right now.</div>') +
-        (doneList.length
-          ? '<ul class="report-log">' + doneList.map((x) => '<li><time>' + esc(timeHM(x.completedAt)) + '</time><span>Finished: ' + esc(x.title) + '</span></li>').join('') + '</ul>'
-          : '') +
         (acts.length
           ? '<ul class="report-log">' + acts.slice(0, 8).map((x) => '<li><time>' + esc(timeHM(x.at)) + '</time><span>' + esc(x.text) + '</span></li>').join('') + '</ul>'
-          : (doneList.length ? '' : '<p class="report-empty">No activity from this agent today yet.</p>')) +
+          : '<p class="report-empty">No activity from this agent today yet.</p>') +
       '</div>'
     );
   }).join('');
@@ -448,7 +441,7 @@ function renderModal() {
   const body = $('#modalBody');
   if (!t) { closeModal(); return; }
   const a = agentOf(t.agentId);
-  const active = t.status === 'done' || t.status === 'queued' ? false : true;
+  const active = t.status !== 'done' && t.status !== 'queued';
 
   body.innerHTML =
     '<div class="modal-head"><h2>' + esc(t.title) + '</h2><button type="button" class="close-btn" data-close-modal aria-label="Close task">×</button></div>' +
@@ -602,6 +595,7 @@ function setView(view) {
   $$('.tab').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (location.hash !== '#' + view) history.replaceState(null, '', '#' + view);
+  if (ui.data) render();
 }
 
 /* -------------------------------------------------------------------- events */
