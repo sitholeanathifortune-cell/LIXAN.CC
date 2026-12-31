@@ -57,8 +57,8 @@ Useful settings (optional, in `.env`):
 
 - **Reception** — see every agent, the status light, the current task and the live activity feed.
 - **Office** — one room per department, one desk per agent. Working desks glow.
-- **Tasks** — give a task to a department or agent, or give a big goal to the CEO (Nova).
-  Nova splits the goal into one task for each department.
+- **Tasks** — give a task to a department or agent, or give a big goal to the CEO (Victoria).
+  Victoria splits the goal into one task for each department and puts them all in the queue.
   The board shows tasks in queue, planned, doing, in review and done.
   Click any task to read the work result, or to run it again.
 - **Company** — company name, logo mark, mission, departments and agents.
@@ -73,15 +73,15 @@ Departments and agents:
 
 | Department | Agent | Role |
 |---|---|---|
-| Management / CEO | Nova | Chief Executive (CEO) |
-| Sales | Kai | Sales Lead |
-| Marketing and Ads | Zuri | Growth and Ads Lead |
-| Design | Lerato | Brand Designer |
-| Development / Web | Neo | Web Developer |
-| Content and Video | Tumi | Content Producer |
-| Music | Echo | Music Producer (SAV) |
-| Support / Customer Care | Ayanda | Customer Care Lead |
-| Finance | Thabo | Finance Lead |
+| Management / CEO | Victoria | Chief Executive (CEO) |
+| Sales | Oliver | Sales Lead |
+| Marketing and Ads | Harriet | Growth and Ads Lead |
+| Design | Beatrice | Brand Designer |
+| Development / Web | Archie | Web Developer |
+| Content and Video | Poppy | Content Producer |
+| Music | Freddie | Music Producer (SAV) |
+| Support / Customer Care | Grace | Customer Care Lead |
+| Finance | Edward | Finance Lead |
 
 ## How to add an AI key
 
