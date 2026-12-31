@@ -59,15 +59,15 @@ const DEPARTMENTS = [
 ];
 
 const AGENT_DEFS = [
-  { id: 'ceo', name: 'Nova', role: 'Chief Executive (CEO)', department: 'management', color: 'cyan', initials: 'NV' },
-  { id: 'sales', name: 'Kai', role: 'Sales Lead', department: 'sales', color: 'magenta', initials: 'KA' },
-  { id: 'marketing', name: 'Zuri', role: 'Growth and Ads Lead', department: 'marketing', color: 'yellow', initials: 'ZU' },
-  { id: 'design', name: 'Lerato', role: 'Brand Designer', department: 'design', color: 'cyan', initials: 'LE' },
-  { id: 'dev', name: 'Neo', role: 'Web Developer', department: 'development', color: 'magenta', initials: 'NE' },
-  { id: 'content', name: 'Tumi', role: 'Content Producer', department: 'content', color: 'yellow', initials: 'TU' },
-  { id: 'music', name: 'Echo', role: 'Music Producer (SAV)', department: 'music', color: 'cyan', initials: 'EC' },
-  { id: 'support', name: 'Ayanda', role: 'Customer Care Lead', department: 'support', color: 'magenta', initials: 'AY' },
-  { id: 'finance', name: 'Thabo', role: 'Finance Lead', department: 'finance', color: 'yellow', initials: 'TH' },
+  { id: 'ceo', name: 'Victoria', role: 'Chief Executive (CEO)', department: 'management', color: 'cyan', initials: 'VI' },
+  { id: 'sales', name: 'Oliver', role: 'Sales Lead', department: 'sales', color: 'magenta', initials: 'OL' },
+  { id: 'marketing', name: 'Harriet', role: 'Growth and Ads Lead', department: 'marketing', color: 'yellow', initials: 'HA' },
+  { id: 'design', name: 'Beatrice', role: 'Brand Designer', department: 'design', color: 'cyan', initials: 'BE' },
+  { id: 'dev', name: 'Archie', role: 'Web Developer', department: 'development', color: 'magenta', initials: 'AR' },
+  { id: 'content', name: 'Poppy', role: 'Content Producer', department: 'content', color: 'yellow', initials: 'PO' },
+  { id: 'music', name: 'Freddie', role: 'Music Producer (SAV)', department: 'music', color: 'cyan', initials: 'FR' },
+  { id: 'support', name: 'Grace', role: 'Customer Care Lead', department: 'support', color: 'magenta', initials: 'GR' },
+  { id: 'finance', name: 'Edward', role: 'Finance Lead', department: 'finance', color: 'yellow', initials: 'ED' },
 ];
 
 const COMPANY = {
@@ -291,7 +291,7 @@ async function generateCeoPlan(goal) {
 
   const deptIds = DEPARTMENTS.map((d) => d.id).join('|');
   const system =
-    'You are Nova, the CEO agent of LIXAN.CC, an AI-run digital company founded by Anathi Sithole (SAV), music producer and DJ. ' +
+    'You are Victoria, the CEO agent of LIXAN.CC, an AI-run digital company founded by Anathi Sithole (SAV), music producer and DJ. ' +
     'Break the goal into tasks for the departments. Return ONLY a JSON array. No text before or after. ' +
     'Each item must be an object with keys: "department" (one of ' + deptIds + '), "title" (short, max 90 characters), "description" (one or two simple sentences). ' +
     'Give exactly one task per department, 9 items in total. Use plain English.';
@@ -741,7 +741,7 @@ async function handleApi(req, res, pathname) {
         title: item.title,
         description: item.description,
         department: item.department,
-        createdBy: 'CEO Nova (goal: ' + shortText(goal, 80) + ')',
+        createdBy: 'CEO Victoria (goal: ' + shortText(goal, 80) + ')',
         goalId,
         priority: 'high',
       });
@@ -749,7 +749,7 @@ async function handleApi(req, res, pathname) {
     }
     if (ceo) {
       logAgent(ceo, 'Broke down goal "' + shortText(goal, 70) + '" into ' + created.length + ' department tasks', null);
-      addEvent('goal_planned', ceo, null, 'Nova (CEO) split the goal "' + shortText(goal, 70) + '" into ' + created.length + ' tasks' + (fallback ? ' (used demo plan because the AI call failed)' : ''));
+      addEvent('goal_planned', ceo, null, 'Victoria (CEO) split the goal "' + shortText(goal, 70) + '" into ' + created.length + ' tasks' + (fallback ? ' (used demo plan because the AI call failed)' : ''));
     }
     save();
     return sendJson(res, 201, { goalId, mode, count: created.length });
