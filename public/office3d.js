@@ -271,6 +271,17 @@ function buildShell() {
   sign.position.set(10, FLOOR_H*FLOORS + 1.9, D/2 + 0.4);
   g.add(sign);
 
+  // front entrance door + welcome mat + a couple of outdoor plants
+  const doorFrameMat = makeMat(0x2a2d31, null, 0.4, 0, 0.7);
+  const doorMat = makeMat(0x6b4a2b, null, 0.5, 0, 0.1);
+  g.add(box(1.9, 2.75, 0.18, doorFrameMat, v(0, 1.37, D/2 - 0.02)));
+  g.add(box(1.5, 2.35, 0.12, doorMat, v(0, 1.18, D/2 - 0.05)));
+  const handle = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), makeMat(0xc9a227, 0xc9a227, 0.3, 0.4));
+  handle.position.set(0.55, 1.2, D/2 + 0.05); g.add(handle);
+  g.add(box(2.6, 0.04, 1.3, makeMat(0x3a3f47, null, 0.9), v(0, 0.02, D/2 + 0.8)));
+  const op1 = cloneModel('plant'); if (op1) { op1.position.set(-6, 0, D/2 + 1.2); g.add(op1); }
+  const op2 = cloneModel('plant'); if (op2) { op2.position.set(6, 0, D/2 + 1.2); g.add(op2); }
+
   // lights: sky fill + warm sun with shadows + warm ceiling lights per floor
   g.add(new THREE.HemisphereLight(0xdfe9ff, 0x6b6558, 0.85));
   const sun = new THREE.DirectionalLight(0xfff1dc, 2.0);
@@ -834,6 +845,11 @@ function init(el, options) {
     document.querySelectorAll('[data-cam]').forEach((btn) => {
       btn.addEventListener('click', () => { if (window.Lixan3D) window.Lixan3D.focus(btn.getAttribute('data-cam')); });
     });
+    const autoRotEl = document.getElementById('autoRot');
+    if (autoRotEl) {
+      autoRotEl.checked = false;
+      autoRotEl.addEventListener('change', () => { if (window.Lixan3D) window.Lixan3D.autoRotate(autoRotEl.checked); });
+    }
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('resize', onResize);
     animate();
