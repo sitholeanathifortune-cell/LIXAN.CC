@@ -224,20 +224,17 @@ function deskHtml(a) {
 }
 
 function renderOffice(d) {
-  $('#officeRooms').innerHTML = d.departments.map((dep) => {
-    const agents = d.agents.filter((a) => a.department === dep.id);
-    const busy = agents.filter(isBusy).length;
-    return (
-      '<div class="room floor-room room-' + esc(dep.id) + '">' +
-        '<div class="room-head">' +
-          '<span class="room-icon">' + esc(dep.icon) + '</span>' +
-          '<div><b>' + esc(dep.name) + '</b><small>' + esc(dep.tagline) + '</small></div>' +
-          '<span class="room-count">' + busy + ' / ' + agents.length + ' working</span>' +
-        '</div>' +
-        agents.map(deskHtml).join('') +
-      '</div>'
-    );
-  }).join('');
+  const el = $('#office3d');
+  if (!el) return;
+  if (!window.Lixan3D) {
+    // module not loaded yet; retry
+    setTimeout(() => renderOffice(d), 250);
+    return;
+  }
+  if (!window.Lixan3D.isReady()) {
+    try { window.Lixan3D.init(el, { onAgentClick: openAgent }); } catch (e) { /* ignore */ }
+  }
+  window.Lixan3D.setState(d);
 }
 
 /* -------------------------------------------------------------------- board */
@@ -452,7 +449,7 @@ function renderModal() {
       '<span>From: ' + esc(t.createdBy || 'Anathi') + '</span>' +
       '<span>Created ' + esc(ago(t.createdAt)) + '</span>' +
     '</div>' +
-    (t.description ? '<p style="color:#c8d6f2;font-size:13.5px;margin:0 0 14px">' + esc(t.description) + '</p>' : '') +
+    (t.description ? '<p style="color:#d0dde3;font-size:13.5px;margin:0 0 14px">' + esc(t.description) + '</p>' : '') +
     timelineHtml(t) +
     (t.status !== 'queued' ? '<div style="margin-bottom:14px">' + barHtml(t) + '</div>' : '') +
     resultHtml(t) +

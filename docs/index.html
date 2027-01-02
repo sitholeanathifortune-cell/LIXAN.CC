@@ -136,6 +136,7 @@
         <button type="button" class="btn small" data-cam="0">Floor 0</button>
         <button type="button" class="btn small" data-cam="1">Floor 1</button>
         <button type="button" class="btn small" data-cam="2">Floor 2</button>
+        <label class="toggle"><input type="checkbox" id="autoRot"> Auto rotate</label>
       </div>
       <div id="building3d" class="office3d"></div>
     </section>
@@ -262,13 +263,6 @@
     document.getElementById('stats').innerHTML=[
       ['Agents on duty',agents.length],['Working',working],['Waiting',waiting],['Done today',done],['Idle',idle],['Departments',DEPARTMENTS.length],['Money earned (demo)','R'+earnings],['Places to visit',6]
     ].map(([l,n])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
-  }
-  function renderFloors(){
-    const root=document.getElementById('floors');
-    root.innerHTML=DEPARTMENTS.map(d=>{
-      const list=byDept(d.id);
-      return `<div class="floor"><div class="floor-head"><span class="floor-icon">${d.icon}</span><div><div class="floor-name">${d.name}</div><div class="floor-tag">${d.tag}</div></div></div><div class="agents">${list.map(a=>`<div class="agent" data-id="${a.id}"><span class="avatar" style="color:${COLOR[a.color]}">${a.init}</span><div class="agent-info"><div class="agent-name">${a.name}</div><div class="agent-role">${a.role}</div></div><span class="status ${a.status}" title="${a.status}"></span></div>`).join('')}</div></div>`;
-    }).join('');
   }
   const feed=document.getElementById('feed');
   function pushFeed(text){
